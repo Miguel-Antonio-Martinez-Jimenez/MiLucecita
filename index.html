@@ -1,755 +1,598 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff5f8">
-  <meta name="description" content="Nuestro pequeño rincón de recuerdos, fechas y momentos especiales.">
-  <title>Para mi Cachetona ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5f8">
+<meta name="description" content="Nuestro pequeño rincón de recuerdos, fechas y momentos especiales.">
+<title>Para mi Cachetona ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<script>window.tailwind={config:{corePlugins:{preflight:false}}};</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--rose:#d95782;--rose-d:#a93660;--rose-s:#fde8ef;--lilac:#8b78bd;--ink:#392d3b;--muted:#857985;--paper:#fffafb;--line:#f1dce4;--shadow:0 18px 50px rgba(120,64,88,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 8% 4%,rgba(255,213,228,.65),transparent 27rem),radial-gradient(circle at 95% 28%,rgba(225,218,248,.55),transparent 25rem),var(--paper);overflow-x:hidden}
+.navbar{background:rgba(255,250,251,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.navbar-brand{font-weight:800;letter-spacing:-.03em}
+.brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--rose),#ef9ab7);animation:beat 1.6s infinite}
+.nav-link{color:#6f5d6b;font-weight:600}.nav-link:hover{color:var(--rose-d)}
+.page-wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.hero{position:relative;padding:clamp(54px,8vw,100px) 0 clamp(38px,6vw,70px);text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 13px;border:1px solid var(--line);border-radius:99px;color:var(--rose-d);background:rgba(255,255,255,.7);font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.hero h1{margin:17px auto 10px;font:800 clamp(2.5rem,8vw,5rem)/1.08 "Playfair Display",serif;letter-spacing:-.04em;background:linear-gradient(90deg,var(--rose-d),var(--rose),var(--lilac),var(--rose-d));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.script{font-family:"Dancing Script",cursive;font-size:1.6rem;color:var(--rose)}
+.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-size:1.08rem;line-height:1.7}
+.live-clock{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:9px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;color:#725d70}
+.surface{border:1px solid rgba(241,220,228,.9);border-radius:24px;background:rgba(255,255,255,.84);box-shadow:var(--shadow)}
+.section-block{margin-bottom:clamp(58px,8vw,88px)}
+.section-header{max-width:720px;margin:0 auto 28px;text-align:center}
+.section-kicker{color:var(--rose);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.section-heading{margin:7px 0 8px;font:700 clamp(1.55rem,4vw,2.3rem) "Playfair Display",serif}
+.section-subtitle{margin:0;color:var(--muted);line-height:1.7}
+.love-counter{padding:clamp(22px,4vw,42px);margin-bottom:clamp(40px,6vw,70px);text-align:center}
+.counter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:790px;margin:25px auto 0}
+.counter-unit{padding:17px 6px;border:1px solid #f7e7ed;border-radius:18px;background:linear-gradient(180deg,#fff,#fff7fa);transition:.25s}
+.counter-unit:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 24px rgba(217,87,130,.15)}
+.counter-value{color:var(--rose-d);font-size:clamp(1.35rem,4vw,2.05rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.counter-label{margin-top:7px;color:var(--muted);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.stat{padding:22px;text-align:center;height:100%}
+.stat i{font-size:1.8rem;color:var(--rose)}.stat b{display:block;font-size:1.9rem;color:var(--rose-d);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.86rem}
+.progress{height:12px;border-radius:99px;background:var(--rose-s)}
+.progress-bar{background:linear-gradient(90deg,var(--rose),var(--lilac));transition:width 1s}
+.calendar-panel{max-width:850px;margin-inline:auto;padding:clamp(16px,3vw,30px)}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.calendar-month{margin:0;color:var(--rose-d);font:700 clamp(1.25rem,3vw,1.8rem) "Playfair Display",serif}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(3px,1.2vw,9px)}
+.weekday{padding:8px 0;color:#9a8794;text-align:center;font-size:.68rem;font-weight:800;text-transform:uppercase}
+.calendar-day{min-height:clamp(46px,10vw,82px);padding:clamp(4px,1.2vw,11px);border:1px solid #f4e8ed;border-radius:14px;background:#fff;text-align:left;transition:.18s;color:var(--ink)}
+.calendar-day.empty{visibility:hidden}.calendar-day:disabled{cursor:default}
+.calendar-day:hover:not(:disabled){transform:translateY(-3px);border-color:#e9a9bf}
+.day-number{font-size:.85rem;font-weight:800}
+.event-meet{border:1.5px solid #e7a2bb!important;background:#fff4f8!important;animation:pulse 2.2s infinite}
+.event-couple{border:1.5px solid #b9a9e4!important;background:#f8f5ff!important;animation:pulse 2.2s infinite .6s}
+.event-label{display:block;margin-top:5px;font-size:clamp(.45rem,1.6vw,.64rem);font-weight:800;color:var(--rose-d)}
+.event-couple .event-label{color:#6d5a9f}
+.selected{outline:2px solid var(--rose);outline-offset:2px}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;color:var(--muted);font-size:.82rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rose);margin-right:6px}.dot.l{background:var(--lilac)}
+.event-detail{margin-top:20px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#fff5f8,#faf7ff);border:1px solid #f3e2eb}
+.event-detail h3{margin:0 0 6px;color:var(--rose-d);font:700 1.25rem "Playfair Display",serif}
+.event-detail p{margin:0;color:#766776}
+.event-date{margin-bottom:8px;color:#9a7d8e;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.milestone-table{max-width:980px;margin-inline:auto;overflow:hidden}
+.milestone-table table{margin:0;min-width:620px}
+.milestone-table th{background:#fff4f8;color:#806b79;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;padding:13px 16px}
+.milestone-table td{padding:15px 16px;color:#685968}
+.m-icon{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:11px;color:var(--rose-d);background:var(--rose-s)}
+.btn-rose{--bs-btn-color:#fff;--bs-btn-bg:var(--rose);--bs-btn-border-color:var(--rose);--bs-btn-hover-bg:var(--rose-d);--bs-btn-hover-border-color:var(--rose-d);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--rose-d);--bs-btn-active-color:#fff;border-radius:14px;font-weight:700}
+.btn-outline-rose{--bs-btn-color:var(--rose-d);--bs-btn-border-color:var(--line);--bs-btn-hover-bg:var(--rose-s);--bs-btn-hover-color:var(--rose-d);--bs-btn-hover-border-color:var(--rose);--bs-btn-active-bg:var(--rose);--bs-btn-active-color:#fff;--bs-btn-active-border-color:var(--rose);border-radius:14px;font-weight:700}
+.btn-check:checked+.btn-outline-rose{background:var(--rose);color:#fff;border-color:var(--rose)}
+.form-control,.form-select,.input-group-text{border-color:var(--line);border-radius:14px}
+.input-group>.form-control{border-radius:0 14px 14px 0}.input-group>.input-group-text{border-radius:14px 0 0 14px;background:#fff;color:var(--rose)}
+.form-control:focus,.form-select:focus{border-color:#e6a0b8;box-shadow:0 0 0 .2rem rgba(217,87,130,.12)}
+.form-range::-webkit-slider-thumb{background:var(--rose)}.form-range::-moz-range-thumb{background:var(--rose)}
+.form-check-input:checked{background-color:var(--rose);border-color:var(--rose)}
+.project-card{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:#fff;box-shadow:0 12px 30px rgba(120,64,88,.07);transition:.25s}
+.project-card:hover{transform:translateY(-8px) rotate(.4deg);box-shadow:0 22px 42px rgba(120,64,88,.16)}
+.project-cover{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#f8dce7,#e9e2fa)}
+.project-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.project-card:hover img{transform:scale(1.07)}
+.cover-icon{font-size:3rem;color:rgba(169,54,96,.7)}
+.project-body{display:flex;flex:1;flex-direction:column;padding:22px}
+.project-body h3{margin:0 0 5px;color:var(--rose-d);font-size:1.1rem;font-weight:800}
+.project-date{color:#9b8794;font-size:.78rem;font-weight:700}
+.project-description{flex:1;margin:10px 0 15px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.project-card.placeholder{border:1px dashed #d9c6d1;background:rgba(255,255,255,.6);box-shadow:none}
+.project-card.placeholder:hover{transform:none}
+.note{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);animation:pop .4s}
+.note small{color:#9b8794}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.float-heart{position:fixed;bottom:-30px;pointer-events:none;z-index:0;color:var(--rose);opacity:.0;animation:rise linear forwards}
+.burst{position:fixed;pointer-events:none;z-index:2000;font-size:1.5rem;animation:burst 1s ease-out forwards}
+#toTop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;display:none;place-items:center;z-index:1000;box-shadow:0 10px 24px rgba(217,87,130,.3)}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);color:#9b8794;text-align:center;font-size:.9rem}footer i{color:var(--rose)}
+main,nav{position:relative;z-index:1}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,87,130,.3)}50%{box-shadow:0 0 0 8px rgba(217,87,130,0)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.45}100%{opacity:0;transform:translateY(-110vh) rotate(40deg)}}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+@media(max-width:767.98px){.counter-grid{grid-template-columns:repeat(3,1fr);gap:9px}.counter-unit{padding:14px 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-  <!-- Tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 + Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Tailwind CSS: utilidades complementarias; preflight desactivado para evitar conflictos con Bootstrap. -->
-  <script>
-    tailwind = { config: { corePlugins: { preflight: false } } };
-  </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-
-  <style>
-    :root {
-      --rose: #d95782;
-      --rose-dark: #a93660;
-      --rose-soft: #fde8ef;
-      --lilac: #8b78bd;
-      --ink: #392d3b;
-      --muted: #857985;
-      --paper: #fffafb;
-      --line: #f1dce4;
-      --shadow: 0 18px 50px rgba(120, 64, 88, .10);
-      --radius: 24px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      background:
-        radial-gradient(circle at 8% 4%, rgba(255, 213, 228, .65), transparent 27rem),
-        radial-gradient(circle at 95% 28%, rgba(225, 218, 248, .55), transparent 25rem),
-        var(--paper);
-    }
-
-    a { color: inherit; }
-    .navbar {
-      background: rgba(255, 250, 251, .86);
-      border-bottom: 1px solid rgba(241, 220, 228, .8);
-      backdrop-filter: blur(16px);
-    }
-    .brand-mark {
-      display: inline-grid; place-items: center;
-      width: 38px; height: 38px; border-radius: 13px;
-      color: white; background: linear-gradient(135deg, var(--rose), #ef9ab7);
-      box-shadow: 0 8px 18px rgba(217, 87, 130, .22);
-    }
-    .navbar-brand { font-weight: 800; letter-spacing: -.03em; }
-    .nav-link { color: #6f5d6b; font-weight: 600; }
-    .nav-link:hover, .nav-link:focus { color: var(--rose-dark); }
-
-    .page-wrap { width: min(1120px, calc(100% - 32px)); margin: auto; }
-    .hero { padding: 76px 0 42px; text-align: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 13px; border: 1px solid var(--line); border-radius: 99px;
-      color: var(--rose-dark); background: rgba(255,255,255,.7);
-      font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
-    }
-    .hero h1 {
-      margin: 17px 0 10px; color: var(--rose-dark);
-      font: 800 clamp(2.5rem, 7vw, 4.7rem)/1.08 "Playfair Display", serif;
-      letter-spacing: -.045em;
-    }
-    .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; }
-    .live-clock {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 22px; padding: 9px 15px; border-radius: 99px;
-      color: #725d70; background: white; border: 1px solid var(--line);
-      font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums;
-    }
-
-    .surface {
-      border: 1px solid rgba(241,220,228,.9);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.82);
-      box-shadow: var(--shadow);
-    }
-    .love-counter { padding: 28px; margin-bottom: 58px; text-align: center; }
-    .section-kicker { color: var(--rose); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .section-heading {
-      margin: 7px 0 8px; color: var(--ink);
-      font: 700 clamp(1.55rem, 4vw, 2.2rem) "Playfair Display", serif;
-    }
-    .section-subtitle { margin: 0; color: var(--muted); }
-    .counter-grid {
-      display: grid; grid-template-columns: repeat(6, minmax(0,1fr));
-      gap: 12px; max-width: 790px; margin: 25px auto 0;
-    }
-    .counter-unit {
-      padding: 17px 8px; border: 1px solid #f7e7ed; border-radius: 18px;
-      background: linear-gradient(180deg, #fff, #fff7fa);
-    }
-    .counter-value { color: var(--rose-dark); font-size: clamp(1.35rem, 4vw, 2.05rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-    .counter-label { margin-top: 7px; color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
-    .counter-note { margin: 17px 0 0; color: var(--muted); font-size: .9rem; }
-
-    .section-block { margin-bottom: 62px; }
-    .section-header { margin-bottom: 22px; text-align: center; }
-    .calendar-panel { padding: clamp(18px, 3vw, 30px); }
-    .calendar-toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 20px;
-    }
-    .calendar-month {
-      margin: 0; text-align: center; color: var(--rose-dark);
-      font: 700 clamp(1.25rem, 3vw, 1.8rem) "Playfair Display", serif;
-    }
-    .month-btn {
-      width: 42px; height: 42px; display: inline-grid; place-items: center;
-      border: 1px solid var(--line); border-radius: 14px; background: white;
-      color: var(--rose-dark); transition: .2s ease;
-    }
-    .month-btn:hover:not(:disabled) { background: var(--rose-soft); transform: translateY(-1px); }
-    .month-btn:disabled { opacity: .3; cursor: not-allowed; }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 7px; }
-    .weekday {
-      padding: 9px 2px; color: #9a8794; text-align: center;
-      font-size: .72rem; font-weight: 800; text-transform: uppercase;
-    }
-    .calendar-day {
-      position: relative; min-height: 76px; padding: 9px 7px;
-      border: 1px solid #f4e8ed; border-radius: 15px; background: #fff;
-      color: var(--ink); text-align: left; transition: .18s ease;
-    }
-    .calendar-day:hover:not(:disabled) { border-color: #e9a9bf; background: #fff8fb; transform: translateY(-2px); }
-    .calendar-day:focus-visible { outline: 3px solid rgba(217,87,130,.3); outline-offset: 2px; }
-    .calendar-day.empty { visibility: hidden; }
-    .calendar-day:disabled { cursor: default; }
-    .day-number { font-size: .9rem; font-weight: 800; }
-    .day-dot { display: block; width: 7px; height: 7px; margin-top: 9px; border-radius: 50%; background: var(--rose); }
-    .calendar-day.event-meet { border: 1.5px solid #e7a2bb; background: #fff4f8; }
-    .calendar-day.event-couple { border: 1.5px solid #b9a9e4; background: #f8f5ff; }
-    .calendar-day.event-couple .day-dot { background: var(--lilac); }
-    .calendar-day.selected { outline: 2px solid var(--rose); outline-offset: 2px; }
-    .event-label { display: block; margin-top: 5px; font-size: .63rem; font-weight: 800; line-height: 1.15; color: var(--rose-dark); }
-    .event-couple .event-label { color: #6d5a9f; }
-    .calendar-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 17px; color: var(--muted); font-size: .82rem; }
-    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-    .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rose); }
-    .legend-dot.lilac { background: var(--lilac); }
-    .event-detail {
-      min-height: 150px; margin-top: 20px; padding: 20px;
-      border-radius: 18px; background: linear-gradient(135deg, #fff5f8, #faf7ff);
-      border: 1px solid #f3e2eb;
-    }
-    .event-detail h3 { margin: 0 0 6px; color: var(--rose-dark); font: 700 1.25rem "Playfair Display",serif; }
-    .event-detail p { margin: 0; color: #766776; }
-    .event-detail .event-date { margin-bottom: 8px; color: #9a7d8e; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-
-    .milestone-table { overflow: hidden; border-radius: 18px; border: 1px solid var(--line); }
-    .milestone-table table { margin: 0; }
-    .milestone-table thead th { padding: 13px 16px; background: #fff4f8; color: #806b79; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
-    .milestone-table tbody td { padding: 15px 16px; vertical-align: middle; color: #685968; }
-    .milestone-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 11px; color: var(--rose-dark); background: var(--rose-soft); }
-
-    .project-tools { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
-    .project-search { max-width: 340px; }
-    .form-control, .input-group-text { border-color: var(--line); }
-    .form-control:focus { border-color: #e6a0b8; box-shadow: 0 0 0 .2rem rgba(217,87,130,.12); }
-    .project-card {
-      height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 21px;
-      background: white; box-shadow: 0 12px 30px rgba(120,64,88,.07);
-      transition: transform .22s ease, box-shadow .22s ease;
-    }
-    .project-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(120,64,88,.13); }
-    .project-cover {
-      position: relative; height: 175px; display: grid; place-items: center;
-      overflow: hidden; background: linear-gradient(135deg, #f8dce7, #e9e2fa);
-    }
-    .project-cover img { width: 100%; height: 100%; object-fit: cover; }
-    .project-cover .cover-icon { color: rgba(169,54,96,.72); font-size: 3rem; }
-    .project-body { padding: 19px; }
-    .project-body h3 { margin: 0 0 5px; color: var(--rose-dark); font-size: 1.08rem; font-weight: 800; }
-    .project-date { color: #9b8794; font-size: .78rem; font-weight: 700; }
-    .project-description { min-height: 43px; margin: 10px 0 15px; color: var(--muted); font-size: .88rem; }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px;
-      border-radius: 11px; color: white; background: var(--rose);
-      font-size: .82rem; font-weight: 800; text-decoration: none;
-    }
-    .project-link:hover { color: white; background: var(--rose-dark); }
-    .project-card.placeholder { border-style: dashed; background: rgba(255,255,255,.55); }
-    .project-card.placeholder .project-cover { background: linear-gradient(135deg,#fff0f5,#f2effb); }
-    .project-card.placeholder .cover-icon { color: #b9a6b4; }
-    .project-card.placeholder .project-link { color: var(--rose-dark); background: var(--rose-soft); }
-    .btn-danger { --bs-btn-bg: var(--rose); --bs-btn-border-color: var(--rose); --bs-btn-hover-bg: var(--rose-dark); --bs-btn-hover-border-color: var(--rose-dark); --bs-btn-active-bg: var(--rose-dark); --bs-btn-active-border-color: var(--rose-dark); }
-    .modal-content { color: var(--ink); }
-    .modal-backdrop.show { opacity: .48; }
-    .empty-results { display: none; padding: 25px; text-align: center; color: var(--muted); }
-
-    footer { padding: 12px 0 35px; color: #9b8794; text-align: center; font-size: .88rem; }
-    footer i { color: var(--rose); }
-
-    @media (max-width: 767.98px) {
-      .hero { padding-top: 55px; }
-      .counter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-      .calendar-day { min-height: 62px; padding: 7px 5px; border-radius: 11px; }
-      .event-label { font-size: .55rem; }
-      .weekday { font-size: .62rem; }
-      .project-tools { align-items: stretch; flex-direction: column; }
-      .project-search { max-width: none; }
-    }
-    @media (max-width: 420px) {
-      .page-wrap { width: min(100% - 22px, 1120px); }
-      .calendar-grid { gap: 4px; }
-      .calendar-day { min-height: 54px; padding: 5px 3px; }
-      .day-number { font-size: .78rem; }
-      .event-label { font-size: .48rem; }
-      .calendar-legend { gap: 10px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+/* ===== Estructura v2: layout, móvil primero ===== */
+section,header{scroll-margin-top:84px}
+.page-wrap{width:min(1180px,calc(100% - 40px))}
+.section-header{margin-bottom:clamp(22px,4vw,38px)}
+.section-header::after{content:"";display:block;width:56px;height:4px;margin:16px auto 0;border-radius:9px;background:linear-gradient(90deg,var(--rose),var(--lilac))}
+.hero{padding-top:clamp(40px,7vw,96px)}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;max-width:1080px;margin-inline:auto}
+.calendar-panel{max-width:none;margin:0}
+.calendar-layout .event-detail{position:sticky;top:92px;margin:0;padding:26px;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(135deg,#fff5f8,#faf7ff)}
+.calendar-layout .event-detail h3{font-size:1.45rem}
+.milestone-table{overflow:hidden}
+.bottom-nav{display:none}
+.site-footer{display:flex;flex-direction:column;align-items:center;gap:12px}
+.site-footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
+.site-footer a{text-decoration:none;color:var(--rose-d);font-weight:700}
+.navbar .nav-link.active{color:var(--rose-d);background:var(--rose-s);border-radius:12px}
+@media(max-width:991.98px){
+  .navbar-toggler,.navbar-collapse{display:none!important}
+  .navbar{padding:8px 0}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .calendar-layout{grid-template-columns:1fr;gap:16px}
+  .calendar-layout .event-detail{position:static;padding:20px}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:1100;justify-content:space-around;padding:6px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(120,64,88,.2)}
+  .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:16px;color:#8d7a89;text-decoration:none;font-size:.62rem;font-weight:700;transition:.2s}
+  .bottom-nav a i{font-size:1.2rem}
+  .bottom-nav a.active{color:#fff;background:linear-gradient(135deg,var(--rose),#ef9ab7)}
+  #toTop{bottom:calc(88px + env(safe-area-inset-bottom,0px));right:14px;width:42px;height:42px}
+}
+@media(max-width:767.98px){
+  .page-wrap{width:calc(100% - 28px)}
+  .hero h1{font-size:clamp(2.2rem,11vw,3.2rem)}
+  .hero .btn-lg{width:100%;padding:.8rem 1rem;font-size:1rem}
+  .love-counter{border-radius:22px;padding:20px 14px}
+  .stat{flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:14px 16px;flex-wrap:wrap}
+  .stat i{font-size:1.6rem}.stat b{font-size:1.4rem}.stat .progress{flex-basis:100%}
+  .calendar-panel{padding:14px 10px}
+  .milestone-table{overflow:visible;background:none;border:0;box-shadow:none}
+  .milestone-table table{min-width:0}
+  .milestone-table thead{display:none}
+  .milestone-table tbody{display:grid;gap:12px}
+  .milestone-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 20px rgba(120,64,88,.06)}
+  .milestone-table td{display:block;padding:0;border:0;background:none;box-shadow:none}
+  .milestone-table td:nth-child(2){grid-column:1/-1;grid-row:1}
+  .milestone-table td:nth-child(1){grid-row:2;font-size:.82rem}
+  .milestone-table td:nth-child(3){grid-row:2;grid-column:2;text-align:right}
+  .form-control,.form-select{font-size:16px;min-height:46px}
+  .btn{min-height:44px}
+  #noteForm{padding:18px!important}
+  #projectList{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px!important;padding:4px 14px 14px;--bs-gutter-x:14px;scrollbar-width:none}
+  #projectList::-webkit-scrollbar{display:none}
+  #projectList>*{flex:0 0 84%;max-width:84%;scroll-snap-align:center}
+  .btn-group{width:100%}.btn-group .btn{flex:1}
+  .input-group{max-width:none!important}
+}
+</style>
 </head>
-
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container page-wrap">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
-        <span class="brand-mark"><i class="bi bi-heart-fill"></i></span>
-        <span>Nuestro rincón</span>
-      </a>
-      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación">
-        <i class="bi bi-list fs-2"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#tiempo">Nuestro tiempo</a></li>
-          <li class="nav-item"><a class="nav-link" href="#calendario">Calendario</a></li>
-          <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
-        </ul>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container page-wrap">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio"><span class="brand-mark"><i class="bi bi-heart-fill"></i></span><span>Nuestro rincón</span></a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación"><i class="bi bi-list fs-2"></i></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#tiempo">Nuestro tiempo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#calendario">Calendario</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hitos">Hitos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#notas">Para ti</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="inicio" class="page-wrap">
+  <header class="hero">
+    <span class="eyebrow"><i class="bi bi-stars"></i> Una historia hecha de momentos</span>
+    <h1 id="pageTitle">Para mi Cachetona</h1>
+    <div class="script" id="greeting">Hola, mi amor</div>
+    <p id="pageSubtitle"></p>
+    <div class="live-clock"><i class="bi bi-clock"></i><span id="clock">--:--:--</span></div>
+    <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+      <a href="#proyectos" class="btn btn-rose btn-lg px-4"><i class="bi bi-gift-fill me-2"></i>Ver mis regalos</a>
+      <button class="btn btn-outline-rose btn-lg px-4" id="hugBtn" type="button"><i class="bi bi-balloon-heart me-2"></i>Enviar un abrazo</button>
+    </div>
+  </header>
+
+  <section id="tiempo" class="surface love-counter reveal" aria-labelledby="counterTitle">
+    <span class="section-kicker">Desde aquel día</span>
+    <h2 class="section-heading" id="counterTitle">Nuestro tiempo juntos</h2>
+    <p class="section-subtitle">Y que sigan sumándose momentos, aventuras y recuerdos.</p>
+    <div class="counter-grid">
+      <div class="counter-unit"><div class="counter-value" id="years">0</div><div class="counter-label">Años</div></div>
+      <div class="counter-unit"><div class="counter-value" id="months">0</div><div class="counter-label">Meses</div></div>
+      <div class="counter-unit"><div class="counter-value" id="days">0</div><div class="counter-label">Días</div></div>
+      <div class="counter-unit"><div class="counter-value" id="hours">0</div><div class="counter-label">Horas</div></div>
+      <div class="counter-unit"><div class="counter-value" id="minutes">0</div><div class="counter-label">Minutos</div></div>
+      <div class="counter-unit"><div class="counter-value" id="seconds">0</div><div class="counter-label">Segundos</div></div>
+    </div>
+    <p class="mt-4 mb-0 text-secondary small" id="sinceText"></p>
+    <div class="row g-3 mt-3 text-start">
+      <div class="col-12 col-md-4"><div class="surface stat"><i class="bi bi-sun-fill"></i><b id="totalDays">0</b><span>días juntos en total</span></div></div>
+      <div class="col-12 col-md-4"><div class="surface stat"><i class="bi bi-hourglass-split"></i><b id="nextCount">--</b><span id="nextLabel">para nuestro próximo mesiversario</span></div></div>
+      <div class="col-12 col-md-4"><div class="surface stat"><i class="bi bi-gem"></i><b id="yearPct">0%</b><span>de camino a nuestro próximo aniversario</span>
+        <div class="progress mt-2"><div class="progress-bar" id="yearBar" role="progressbar" style="width:0" aria-label="Progreso al aniversario"></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="calendario" class="section-block reveal" aria-labelledby="calendarTitle">
+    <div class="section-header">
+      <span class="section-kicker">Nuestros comienzos</span>
+      <h2 class="section-heading" id="calendarTitle">Dos fechas que lo cambiaron todo</h2>
+      <p class="section-subtitle">Explora julio y agosto de 2025 y vuelve a esos primeros momentos.</p>
+    </div>
+    <div class="calendar-layout"><div class="surface calendar-panel">
+      <div class="calendar-toolbar">
+        <button class="btn btn-outline-rose" id="prevMonth" type="button" aria-label="Mes anterior"><i class="bi bi-chevron-left"></i></button>
+        <h3 class="calendar-month" id="monthTitle">Julio 2025</h3>
+        <button class="btn btn-outline-rose" id="nextMonth" type="button" aria-label="Mes siguiente"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid" role="group" aria-label="Calendario interactivo"></div>
+      <div class="calendar-legend">
+        <span><span class="dot"></span>Nos conocimos y nuestro primer beso</span>
+        <span><span class="dot l"></span>Comenzó nuestra relación</span>
+      </div>
+      </div>
+      <div class="event-detail" id="eventDetail" aria-live="polite">
+        <div class="event-date">Selecciona una fecha especial</div>
+        <h3>Un calendario lleno de historia</h3>
+        <p>Presiona los días marcados para descubrir por qué son tan importantes para nosotros.</p>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <main id="inicio" class="page-wrap mx-auto">
-    <header class="hero text-center">
-      <span class="eyebrow"><i class="bi bi-stars"></i> Una historia hecha de momentos</span>
-      <h1 id="pageTitle">Para mi Cachetona</h1>
-      <p id="pageSubtitle">Cada día contigo se convierte en una razón más para sonreír.</p>
-      <div class="live-clock"><i class="bi bi-clock"></i><span id="clock">--:--:--</span></div>
-    </header>
+  <section id="hitos" class="section-block reveal" aria-labelledby="milestonesTitle">
+    <div class="section-header">
+      <span class="section-kicker">Nuestra línea del tiempo</span>
+      <h2 class="section-heading" id="milestonesTitle">Lo que ya fue y lo que viene</h2>
+      <p class="section-subtitle">Los momentos que ya vivimos y las metas que nos esperan.</p>
+    </div>
+    <div class="milestone-table table-responsive surface">
+      <table class="table table-hover align-middle">
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Momento</th><th scope="col">Estado</th></tr></thead>
+        <tbody id="milestoneBody"></tbody>
+      </table>
+    </div>
+  </section>
 
-    <section id="tiempo" class="surface love-counter" aria-labelledby="counterTitle">
-      <span class="section-kicker">Desde aquel día</span>
-      <h2 class="section-heading" id="counterTitle">Nuestro tiempo juntos</h2>
-      <p class="section-subtitle">Y que sigan sumándose momentos, aventuras y recuerdos.</p>
-      <div class="counter-grid" aria-live="off">
-        <div class="counter-unit"><div class="counter-value" id="years">0</div><div class="counter-label">Años</div></div>
-        <div class="counter-unit"><div class="counter-value" id="months">0</div><div class="counter-label">Meses</div></div>
-        <div class="counter-unit"><div class="counter-value" id="days">0</div><div class="counter-label">Días</div></div>
-        <div class="counter-unit"><div class="counter-value" id="hours">0</div><div class="counter-label">Horas</div></div>
-        <div class="counter-unit"><div class="counter-value" id="minutes">0</div><div class="counter-label">Minutos</div></div>
-        <div class="counter-unit"><div class="counter-value" id="seconds">0</div><div class="counter-label">Segundos</div></div>
+  <section id="proyectos" class="section-block" aria-labelledby="projectsTitle">
+    <div class="section-header reveal">
+      <span class="section-kicker">Nuestros rinconcitos</span>
+      <h2 class="section-heading" id="projectsTitle">Recuerdos que hice para ti</h2>
+      <p class="section-subtitle">Cada página guarda una parte de todo lo que siento por ti.</p>
+    </div>
+    <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center mb-4 mx-auto reveal" style="max-width:1050px">
+      <div class="input-group" style="max-width:340px">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="search" class="form-control" id="projectSearch" placeholder="Buscar un recuerdo..." aria-label="Buscar recuerdo">
       </div>
-      <p class="counter-note" id="sinceText"></p>
-    </section>
-
-    <section id="calendario" class="section-block" aria-labelledby="calendarTitle">
-      <div class="section-header">
-        <span class="section-kicker">Nuestros comienzos</span>
-        <h2 class="section-heading" id="calendarTitle">Dos fechas que lo cambiaron todo</h2>
-        <p class="section-subtitle">Explora julio y agosto de 2025 y vuelve a esos primeros momentos.</p>
+      <div class="btn-group" role="group" aria-label="Filtrar por año">
+        <input type="radio" class="btn-check" name="yr" id="y0" value="all" checked><label class="btn btn-outline-rose" for="y0">Todos</label>
+        <input type="radio" class="btn-check" name="yr" id="y1" value="2025"><label class="btn btn-outline-rose" for="y1">2025</label>
+        <input type="radio" class="btn-check" name="yr" id="y2" value="2026"><label class="btn btn-outline-rose" for="y2">2026</label>
       </div>
+    </div>
+    <div class="row g-4 mx-auto" id="projectList" style="max-width:1050px"></div>
+    <p class="text-center text-secondary mt-4 d-none" id="noResults"><i class="bi bi-emoji-smile me-1"></i>No encontré ese recuerdo, pero hay muchos más por venir.</p>
+  </section>
 
-      <div class="surface calendar-panel">
-        <div class="calendar-toolbar">
-          <button class="month-btn" id="prevMonth" type="button" aria-label="Ver mes anterior"><i class="bi bi-chevron-left"></i></button>
-          <h3 class="calendar-month" id="monthTitle">Julio 2025</h3>
-          <button class="month-btn" id="nextMonth" type="button" aria-label="Ver mes siguiente"><i class="bi bi-chevron-right"></i></button>
-        </div>
-        <div class="calendar-grid" id="calendarGrid" role="group" aria-label="Calendario interactivo"></div>
-        <div class="calendar-legend">
-          <span class="legend-item"><span class="legend-dot"></span> Nos conocimos y nuestro primer beso</span>
-          <span class="legend-item"><span class="legend-dot lilac"></span> Comenzó nuestra relación</span>
-        </div>
-        <div class="event-detail" id="eventDetail" aria-live="polite">
-          <div class="event-date">Selecciona una fecha especial</div>
-          <h3>Un calendario lleno de historia</h3>
-          <p>Presiona los días marcados para descubrir por qué son tan importantes para nosotros.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block" aria-labelledby="milestonesTitle">
-      <div class="section-header">
-        <span class="section-kicker">Nuestra pequeña línea del tiempo</span>
-        <h2 class="section-heading" id="milestonesTitle">El inicio de nosotros</h2>
-        <p class="section-subtitle">Dos fechas, dos recuerdos que siempre tendrán un lugar especial.</p>
-      </div>
-      <div class="milestone-table table-responsive surface">
-        <table class="table table-hover align-middle">
-          <thead><tr><th scope="col">Fecha</th><th scope="col">Momento</th><th scope="col">Lo que significa</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="text-nowrap"><strong>30 julio 2025</strong></td>
-              <td><span class="milestone-icon"><i class="bi bi-heart-pulse-fill"></i></span><strong>Nos conocimos y dimos nuestro primer beso</strong></td>
-              <td>El día en que comenzó algo muy bonito entre nosotros.</td>
-            </tr>
-            <tr>
-              <td class="text-nowrap"><strong>6 agosto 2025</strong></td>
-              <td><span class="milestone-icon"><i class="bi bi-heart-fill"></i></span><strong>Nos hicimos novios</strong></td>
-              <td>El inicio oficial de nuestra historia juntos.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="proyectos" class="section-block" aria-labelledby="projectsTitle">
-      <div class="section-header">
-        <span class="section-kicker">Nuestros rinconcitos</span>
-        <h2 class="section-heading" id="projectsTitle">Recuerdos que hice para ti</h2>
-        <p class="section-subtitle">Cada página guarda una parte de todo lo que siento por ti.</p>
-      </div>
-
-      <div class="project-tools d-flex">
-        <div>
-          <h3 class="h6 fw-bold mb-1">Explora nuestros proyectos</h3>
-          <p class="small text-secondary mb-0">Abre cada recuerdo cuando quieras volver a vivirlo.</p>
-        </div>
-        <div class="d-flex flex-wrap gap-2 align-items-center">
-          <div class="input-group project-search">
-            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-            <input class="form-control" id="projectSearch" type="search" placeholder="Buscar un recuerdo..." aria-label="Buscar proyectos">
+  <section id="notas" class="section-block reveal" aria-labelledby="notesTitle">
+    <div class="section-header">
+      <span class="section-kicker">Un espacio para ti</span>
+      <h2 class="section-heading" id="notesTitle">Cuéntame cómo te sientes</h2>
+      <p class="section-subtitle">Deja un mensajito aquí; se queda guardado en este dispositivo.</p>
+    </div>
+    <div class="row g-4 mx-auto" style="max-width:1050px">
+      <div class="col-12 col-lg-6">
+        <form class="surface p-4" id="noteForm" novalidate>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label class="form-label fw-bold" for="noteName">Tu nombre</label>
+              <input type="text" class="form-control" id="noteName" placeholder="Cachetona" required maxlength="30">
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label fw-bold" for="noteMood">Hoy me siento</label>
+              <select class="form-select" id="noteMood"><option>😍 Enamorada</option><option>😊 Feliz</option><option>🥰 Agradecida</option><option>😴 Cansadita</option><option>🥺 Con ganas de un abrazo</option></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold" for="noteText">Mensaje</label>
+              <textarea class="form-control" id="noteText" rows="3" maxlength="240" placeholder="Escribe lo que quieras decirme..." required></textarea>
+              <div class="invalid-feedback">Escribe tu nombre y un mensajito primero 💗</div>
+            </div>
+            <div class="col-12 form-check form-switch ms-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="noteHeart" checked>
+              <label class="form-check-label" for="noteHeart">Lanzar corazones al enviar</label>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-rose flex-fill" type="submit"><i class="bi bi-send-heart-fill me-2"></i>Guardar mensaje</button>
+              <button class="btn btn-outline-rose" type="button" id="clearNotes" title="Borrar mensajes" aria-label="Borrar mensajes"><i class="bi bi-trash3"></i></button>
+            </div>
           </div>
-          <button class="btn btn-danger rounded-pill px-3" type="button" data-bs-toggle="modal" data-bs-target="#projectModal">
-            <i class="bi bi-plus-lg me-1"></i> Agregar recuerdo
-          </button>
-        </div>
+        </form>
       </div>
-      <div class="row g-4" id="projectList"></div>
-      <div class="empty-results" id="emptyResults">No encontré recuerdos con ese nombre. Prueba con otra palabra.</div>
-    </section>
-
-    <footer>Hecho con <i class="bi bi-heart-fill"></i> por Miguel, para una persona muy especial.</footer>
-
-    <!-- Formulario Bootstrap para agregar un recuerdo desde la interfaz. -->
-    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow-lg">
-          <form id="projectForm" class="needs-validation" novalidate>
-            <div class="modal-header border-0 pb-0">
-              <div>
-                <span class="section-kicker">Un nuevo capítulo</span>
-                <h2 class="modal-title fs-4 fw-bold" id="projectModalTitle">Agregar un recuerdo</h2>
-              </div>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-            </div>
-            <div class="modal-body">
-              <div class="mb-3">
-                <label for="projectName" class="form-label fw-semibold">Nombre del proyecto</label>
-                <input class="form-control form-control-lg" id="projectName" name="projectName" maxlength="60" placeholder="Ej. Un día especial" required>
-                <div class="invalid-feedback">Escribe el nombre del recuerdo.</div>
-              </div>
-              <div class="mb-3">
-                <label for="projectDate" class="form-label fw-semibold">Fecha o descripción de la fecha</label>
-                <input class="form-control" id="projectDate" name="projectDate" maxlength="50" placeholder="Ej. 14 febrero 2027" required>
-                <div class="invalid-feedback">Indica una fecha.</div>
-              </div>
-              <div class="mb-3">
-                <label for="projectUrl" class="form-label fw-semibold">Enlace de la página</label>
-                <input class="form-control" id="projectUrl" name="projectUrl" type="url" placeholder="https://..." required>
-                <div class="invalid-feedback">Agrega un enlace válido que comience con https://.</div>
-              </div>
-              <div class="mb-3">
-                <label for="projectImage" class="form-label fw-semibold">Imagen de portada (opcional)</label>
-                <input class="form-control" id="projectImage" name="projectImage" placeholder="Imagen5.png">
-                <div class="form-text">Escribe el nombre del archivo de imagen y colócalo junto a index.html.</div>
-              </div>
-              <div class="mb-1">
-                <label for="projectDescription" class="form-label fw-semibold">Pequeña descripción</label>
-                <textarea class="form-control" id="projectDescription" name="projectDescription" rows="2" maxlength="150" placeholder="Unas palabras para recordar este detalle..."></textarea>
-              </div>
-              <div class="alert alert-info d-flex gap-2 align-items-start mt-3 mb-0 small" role="alert">
-                <i class="bi bi-info-circle-fill mt-1"></i>
-                <span>Los recuerdos agregados desde este formulario se muestran durante esta sesión. Para conservarlos al publicar, copia sus datos a <code>CONFIG.proyectos</code> en el código.</span>
-              </div>
-            </div>
-            <div class="modal-footer border-0 pt-0">
-              <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancelar</button>
-              <button type="submit" class="btn btn-danger rounded-pill px-4"><i class="bi bi-heart-fill me-1"></i> Guardar recuerdo</button>
-            </div>
-          </form>
+      <div class="col-12 col-lg-6">
+        <div class="surface p-4 mb-3">
+          <label class="form-label fw-bold" for="loveRange">¿Cuánto me quieres? <span class="text-danger" id="loveVal">50%</span></label>
+          <input type="range" class="form-range" id="loveRange" min="0" max="100" value="50">
+          <p class="mb-0 text-secondary" id="loveMsg">Mmm, ¡mueve la barrita!</p>
         </div>
+        <div class="d-grid gap-2" id="noteList" aria-live="polite"></div>
       </div>
     </div>
-  </main>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    "use strict";
+  <footer class="site-footer">
+    <div class="links"><a href="#tiempo">Nuestro tiempo</a><a href="#calendario">Fechas</a><a href="#hitos">Hitos</a><a href="#proyectos">Regalos</a><a href="#notas">Para ti</a></div>
+    <div>Hecho con <i class="bi bi-heart-fill"></i> por Miguel, para una persona muy especial.</div>
+  </footer>
+</main>
 
-    /* ==========================================================
-       CONFIGURACIÓN PRINCIPAL
-       Edita aquí los textos y agrega el quinto proyecto cuando
-       tengas su título, enlace e imagen.
-       ========================================================== */
-    const CONFIG = {
-      titulo: "Para mi Cachetona",
-      subtitulo: "Cada día contigo se convierte en una razón más para sonreír.",
-      fechaInicio: new Date(2025, 7, 6, 0, 0, 0), // 6 de agosto de 2025
-      proyectos: [
-        {
-          titulo: "Para mi Lucy",
-          fecha: "01 septiembre 2025",
-          descripcion: "Un rinconcito creado especialmente para ti.",
-          enlace: "https://miguel-antonio-martinez-jimenez.github.io/ParaMyLucy/",
-          imagen: "Imagen1.png",
-          icono: "bi-calendar-heart"
-        },
-        {
-          titulo: "Flores Amarillas",
-          fecha: "21 septiembre 2025",
-          descripcion: "Un detalle lleno de cariño y flores para ti.",
-          enlace: "https://miguel-antonio-martinez-jimenez.github.io/Flores/",
-          imagen: "Imagen2.png",
-          icono: "bi-flower1"
-        },
-        {
-          titulo: "Mi San Valentín",
-          fecha: "25 enero 2026",
-          descripcion: "Un recuerdo para celebrar lo bonito de nuestro amor.",
-          enlace: "https://miguel-antonio-martinez-jimenez.github.io/SanValentin/",
-          imagen: "Imagen3.png",
-          icono: "bi-balloon-heart"
-        },
-        {
-          titulo: "Flores Amarillas",
-          fecha: "21 septiembre 2026",
-          descripcion: "Nuestro primer año y todo lo que hemos construido.",
-          enlace: "https://miguel-antonio-martinez-jimenez.github.io/21-SEPT-2026/",
-          imagen: "Imagen4.png",
-          icono: "bi-flower2"
-        },
-        {
-          titulo: "Tu quinto recuerdo",
-          fecha: "Próximamente",
-          descripcion: "Agrega aquí el quinto proyecto para tener los cinco reunidos.",
-          enlace: "",
-          imagen: "",
-          icono: "bi-plus-circle"
-        }
-      ]
-    };
+<nav class="bottom-nav" id="bottomNav" aria-label="Navegación rápida">
+  <a href="#inicio" data-s="inicio"><i class="bi bi-house-heart-fill"></i><span>Inicio</span></a>
+  <a href="#tiempo" data-s="tiempo"><i class="bi bi-clock-history"></i><span>Tiempo</span></a>
+  <a href="#calendario" data-s="calendario"><i class="bi bi-calendar-heart-fill"></i><span>Fechas</span></a>
+  <a href="#hitos" data-s="hitos"><i class="bi bi-trophy-fill"></i><span>Hitos</span></a>
+  <a href="#proyectos" data-s="proyectos"><i class="bi bi-gift-fill"></i><span>Regalos</span></a>
+  <a href="#notas" data-s="notas"><i class="bi bi-chat-heart-fill"></i><span>Para ti</span></a>
+</nav>
+<button id="toTop" class="btn btn-rose" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
 
-    const $ = (id) => document.getElementById(id);
-    const pad = (value) => String(value).padStart(2, "0");
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+"use strict";
+const CONFIG = {
+  titulo: "Para mi Cachetona",
+  subtitulo: "Cada día contigo se convierte en una razón más para sonreír.",
+  fechaInicio: new Date(2025, 7, 6, 0, 0, 0),
+  proyectos: [
+    { titulo: "Para mi Lucy", fecha: "01 septiembre 2025", descripcion: "Un rinconcito creado especialmente para ti.", enlace: "https://miguel-antonio-martinez-jimenez.github.io/ParaMyLucy/", imagen: "Imagen1.png", icono: "bi-calendar-heart" },
+    { titulo: "Flores Amarillas", fecha: "21 septiembre 2025", descripcion: "Un detalle lleno de cariño y flores para ti.", enlace: "https://miguel-antonio-martinez-jimenez.github.io/Flores/", imagen: "Imagen2.png", icono: "bi-flower1" },
+    { titulo: "Mi San Valentín", fecha: "25 enero 2026", descripcion: "Un recuerdo para celebrar lo bonito de nuestro amor.", enlace: "https://miguel-antonio-martinez-jimenez.github.io/SanValentin/", imagen: "Imagen3.png", icono: "bi-balloon-heart" },
+    { titulo: "Nuestro primer año", fecha: "21 septiembre 2026", descripcion: "Nuestro primer año y todo lo que hemos construido.", enlace: "https://miguel-antonio-martinez-jimenez.github.io/21-SEPT-2026/", imagen: "Imagen4.png", icono: "bi-flower2" },
+    { titulo: "Próximamente", fecha: "Próximamente", descripcion: "Un nuevo recuerdo está por llegar. Este espacio ya está reservado para él.", enlace: "", imagen: "", icono: "bi-stars" }
+  ]
+};
+const $ = (id) => document.getElementById(id);
+const pad = (v) => String(v).padStart(2, "0");
+const START = CONFIG.fechaInicio;
+const fmt = (d) => d.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
 
-    // Textos de portada
-    document.title = `${CONFIG.titulo} ❤️`;
-    $("pageTitle").textContent = CONFIG.titulo;
-    $("pageSubtitle").textContent = CONFIG.subtitulo;
-    $("sinceText").textContent = `Nuestra relación comenzó el ${CONFIG.fechaInicio.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" })}.`;
+document.title = `${CONFIG.titulo} ❤️`;
+$("pageTitle").textContent = CONFIG.titulo;
+$("pageSubtitle").textContent = CONFIG.subtitulo;
+$("sinceText").textContent = `Nuestra relación comenzó el ${fmt(START)}.`;
+(() => { const h = new Date().getHours(); $("greeting").textContent = h < 6 ? "Dulces sueños, mi amor" : h < 12 ? "Buenos días, mi amor" : h < 19 ? "Buenas tardes, mi amor" : "Buenas noches, mi amor"; })();
 
-    // Reloj local
-    function updateClock() {
-      $("clock").textContent = new Date().toLocaleTimeString("es-MX", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      });
+/* Reloj y contador */
+function updateClock() {
+  $("clock").textContent = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+function updateCounter() {
+  const now = new Date();
+  if (now < START) return;
+  let years = now.getFullYear() - START.getFullYear();
+  let months = now.getMonth() - START.getMonth();
+  let days = now.getDate() - START.getDate();
+  if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (months < 0) { years--; months += 12; }
+  const done = new Date(START.getFullYear() + years, START.getMonth() + months, START.getDate());
+  const rem = Math.max(0, now - done);
+  const v = { years, months, days, hours: Math.floor(rem / 3600000) % 24, minutes: Math.floor(rem / 60000) % 60, seconds: Math.floor(rem / 1000) % 60 };
+  Object.entries(v).forEach(([k, x]) => { $(k).textContent = x; });
+  $("totalDays").textContent = Math.floor((now - START) / 86400000).toLocaleString("es-MX");
+
+  // Próximo mesiversario (día 6)
+  let next = new Date(now.getFullYear(), now.getMonth(), 6);
+  if (next <= now) next = new Date(now.getFullYear(), now.getMonth() + 1, 6);
+  const left = Math.ceil((next - now) / 86400000);
+  const n = (next.getFullYear() - START.getFullYear()) * 12 + next.getMonth() - START.getMonth();
+  $("nextCount").textContent = left === 1 ? "1 día" : `${left} días`;
+  $("nextLabel").textContent = n % 12 === 0 ? `para nuestro aniversario #${n / 12} 🎉` : `para nuestro mesiversario #${n}`;
+
+  // Progreso al próximo aniversario
+  const yrs = Math.floor(n / 12) * 0;
+  const lastAn = new Date(START.getFullYear() + years, 7, 6);
+  const nextAn = new Date(START.getFullYear() + years + 1, 7, 6);
+  const pct = Math.min(100, Math.max(0, ((now - lastAn) / (nextAn - lastAn)) * 100));
+  $("yearPct").textContent = `${Math.floor(pct)}%`;
+  $("yearBar").style.width = `${pct}%`;
+}
+
+/* Calendario */
+const MONTHS = [{ year: 2025, month: 6, label: "Julio 2025" }, { year: 2025, month: 7, label: "Agosto 2025" }];
+const SPECIAL = {
+  "2025-07-30": { type: "meet", title: "Nos conocimos y dimos nuestro primer beso ❤️", description: "El 30 de julio de 2025 nos conocimos y compartimos nuestro primer beso. Un día que siempre voy a guardar con muchísimo cariño." },
+  "2025-08-06": { type: "couple", title: "Comenzó nuestra historia 💗", description: "El 6 de agosto de 2025 nos hicimos novios. Desde ese día comenzó oficialmente esta historia que seguimos escribiendo juntos." }
+};
+let mi = 0, sel = "";
+function showEvent(key, ev) {
+  sel = key;
+  const [y, m, d] = key.split("-").map(Number);
+  const f = new Date(y, m - 1, d).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("eventDetail").innerHTML = `<div class="event-date">${f}</div><h3>${ev.title}</h3><p>${ev.description}</p>`;
+  burst(innerWidth / 2, innerHeight / 2, 8);
+  renderCalendar();
+}
+function renderCalendar() {
+  const { year, month, label } = MONTHS[mi];
+  $("monthTitle").textContent = label;
+  $("prevMonth").disabled = mi === 0;
+  $("nextMonth").disabled = mi === MONTHS.length - 1;
+  const grid = $("calendarGrid");
+  grid.replaceChildren();
+  ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].forEach((d) => {
+    const h = document.createElement("div"); h.className = "weekday"; h.textContent = d; grid.appendChild(h);
+  });
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+  const dim = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < offset; i++) { const e = document.createElement("div"); e.className = "calendar-day empty"; grid.appendChild(e); }
+  for (let d = 1; d <= dim; d++) {
+    const key = `${year}-${pad(month + 1)}-${pad(d)}`, ev = SPECIAL[key];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "calendar-day";
+    if (ev) b.classList.add(ev.type === "meet" ? "event-meet" : "event-couple");
+    if (sel === key) b.classList.add("selected");
+    b.innerHTML = `<span class="day-number">${d}</span>`;
+    if (ev) {
+      b.setAttribute("aria-label", `${d}, ${ev.title}`);
+      const c = document.createElement("span"); c.className = "event-label";
+      c.textContent = ev.type === "meet" ? "Primer beso" : "Novios";
+      b.appendChild(c);
+      b.addEventListener("click", () => showEvent(key, ev));
+    } else { b.disabled = true; b.tabIndex = -1; }
+    grid.appendChild(b);
+  }
+}
+$("prevMonth").onclick = () => { if (mi > 0) { mi--; renderCalendar(); } };
+$("nextMonth").onclick = () => { if (mi < MONTHS.length - 1) { mi++; renderCalendar(); } };
+
+/* Tabla de hitos */
+function renderMilestones() {
+  const addDays = (n) => new Date(START.getTime() + n * 86400000);
+  const rows = [
+    { d: new Date(2025, 6, 30), t: "Nos conocimos y dimos nuestro primer beso", i: "bi-heart-pulse-fill" },
+    { d: START, t: "Nos hicimos novios", i: "bi-heart-fill" },
+    { d: addDays(100), t: "100 días juntos", i: "bi-1-circle-fill" },
+    { d: new Date(2026, 1, 6), t: "Seis meses de novios", i: "bi-calendar2-heart-fill" },
+    { d: new Date(2026, 7, 6), t: "Nuestro primer aniversario", i: "bi-trophy-fill" },
+    { d: addDays(500), t: "500 días juntos", i: "bi-stars" },
+    { d: new Date(2027, 7, 6), t: "Dos años de novios", i: "bi-gem" }
+  ];
+  const now = new Date(), body = $("milestoneBody");
+  let nextMarked = false;
+  rows.forEach((r) => {
+    const past = r.d <= now;
+    let badge;
+    if (past) badge = `<span class="badge rounded-pill text-bg-success"><i class="bi bi-check-circle-fill me-1"></i>Cumplido</span>`;
+    else if (!nextMarked) { nextMarked = true; badge = `<span class="badge rounded-pill text-bg-warning"><i class="bi bi-hourglass-split me-1"></i>Próximo</span>`; }
+    else badge = `<span class="badge rounded-pill text-bg-light border"><i class="bi bi-calendar-event me-1"></i>Pendiente</span>`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="text-nowrap"><strong>${fmt(r.d)}</strong></td><td><span class="m-icon"><i class="bi ${r.i}"></i></span><strong>${r.t}</strong></td><td>${badge}</td>`;
+    body.appendChild(tr);
+  });
+}
+
+/* Proyectos con búsqueda y filtro */
+function renderProjects() {
+  const list = $("projectList"), q = $("projectSearch").value.trim().toLowerCase();
+  const yr = document.querySelector('input[name="yr"]:checked').value;
+  list.replaceChildren();
+  let shown = 0;
+  CONFIG.proyectos.forEach((p, idx) => {
+    const has = Boolean(p.enlace);
+    if (yr !== "all" && !p.fecha.includes(yr)) return;
+    if (q && !(p.titulo + " " + p.descripcion).toLowerCase().includes(q)) return;
+    shown++;
+    const col = document.createElement("div");
+    col.className = "col-12 col-sm-6 col-lg-4 d-flex reveal";
+    col.style.transitionDelay = `${idx * 90}ms`;
+    const card = document.createElement("article");
+    card.className = `project-card w-100${has ? "" : " placeholder"}`;
+    const cover = document.createElement("div"); cover.className = "project-cover";
+    const icon = () => { const i = document.createElement("i"); i.className = `bi ${p.icono || "bi-heart"} cover-icon`; cover.appendChild(i); };
+    if (p.imagen) {
+      const img = document.createElement("img");
+      img.src = p.imagen; img.alt = `Vista previa de ${p.titulo}`; img.loading = "lazy";
+      img.onerror = () => { img.remove(); icon(); };
+      cover.appendChild(img);
+    } else icon();
+    const body = document.createElement("div"); body.className = "project-body";
+    const h = document.createElement("h3"); h.textContent = p.titulo;
+    const dt = document.createElement("div"); dt.className = "project-date";
+    dt.innerHTML = '<i class="bi bi-calendar3 me-1"></i>'; dt.append(document.createTextNode(p.fecha));
+    const ds = document.createElement("p"); ds.className = "project-description"; ds.textContent = p.descripcion;
+    const a = document.createElement("a");
+    if (has) {
+      a.className = "btn btn-rose btn-sm align-self-start"; a.href = p.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.innerHTML = 'Visitar recuerdo <i class="bi bi-arrow-up-right ms-1"></i>';
+    } else {
+      a.className = "btn btn-outline-rose btn-sm align-self-start disabled"; a.setAttribute("aria-disabled", "true");
+      a.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Muy pronto';
     }
+    body.append(h, dt, ds, a); card.append(cover, body); col.appendChild(card); list.appendChild(col);
+    observer.observe(col);
+  });
+  $("noResults").classList.toggle("d-none", shown > 0);
+}
+$("projectSearch").addEventListener("input", renderProjects);
+document.querySelectorAll('input[name="yr"]').forEach((r) => r.addEventListener("change", renderProjects));
 
-    // Contador desde el 6 de agosto de 2025
-    function updateCounter() {
-      const start = CONFIG.fechaInicio;
-      const now = new Date();
-      if (now < start) return;
+/* Mensajes (localStorage con respaldo en memoria) */
+let notes = [];
+try { notes = JSON.parse(localStorage.getItem("notasAmor") || "[]"); } catch (e) { notes = []; }
+const saveNotes = () => { try { localStorage.setItem("notasAmor", JSON.stringify(notes)); } catch (e) {} };
+function renderNotes() {
+  const box = $("noteList"); box.replaceChildren();
+  if (!notes.length) { box.innerHTML = '<div class="text-center text-secondary p-3"><i class="bi bi-chat-heart fs-3 d-block"></i>Aún no hay mensajes. ¡Escribe el primero!</div>'; return; }
+  notes.slice().reverse().slice(0, 6).forEach((n) => {
+    const d = document.createElement("div"); d.className = "note";
+    const t = document.createElement("div"); t.className = "fw-bold"; t.textContent = `${n.mood} · ${n.name}`;
+    const p = document.createElement("div"); p.textContent = n.text;
+    const s = document.createElement("small"); s.textContent = n.date;
+    d.append(t, p, s); box.appendChild(d);
+  });
+}
+$("noteForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("noteName").value.trim(), text = $("noteText").value.trim();
+  const ok = name && text;
+  $("noteText").classList.toggle("is-invalid", !ok);
+  if (!ok) return;
+  notes.push({ name, text, mood: $("noteMood").value, date: new Date().toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" }) });
+  saveNotes(); renderNotes(); $("noteText").value = "";
+  if ($("noteHeart").checked) { const r = e.submitter.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 14); }
+});
+$("clearNotes").onclick = () => { if (notes.length && window.confirm("¿Borrar todos los mensajes?")) { notes = []; saveNotes(); renderNotes(); } };
 
-      let years = now.getFullYear() - start.getFullYear();
-      let months = now.getMonth() - start.getMonth();
-      let days = now.getDate() - start.getDate();
+/* Medidor de amor */
+const LOVE = [[0, "¿Segura? 🥺"], [30, "Mmm, un poquito 🙂"], [60, "¡Me gusta cómo va eso! 😊"], [90, "Casi casi… 😍"], [100, "¡Yo te quiero más! 💖"]];
+$("loveRange").addEventListener("input", (e) => {
+  const v = +e.target.value;
+  $("loveVal").textContent = `${v}%`;
+  $("loveMsg").textContent = [...LOVE].reverse().find(([m]) => v >= m)[1];
+  if (v === 100) burst(innerWidth / 2, innerHeight * 0.6, 14);
+});
 
-      if (days < 0) {
-        months--;
-        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-      }
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
+/* Corazones decorativos y explosión */
+const EMO = ["❤️", "💗", "💖", "💕", "🌸"];
+function burst(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = EMO[i % EMO.length];
+    s.style.left = x + "px"; s.style.top = y + "px";
+    const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 110;
+    s.style.setProperty("--dx", Math.cos(a) * r + "px"); s.style.setProperty("--dy", Math.sin(a) * r - 40 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+$("hugBtn").addEventListener("click", (e) => {
+  const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 16);
+  e.currentTarget.innerHTML = '<i class="bi bi-balloon-heart-fill me-2"></i>¡Te abrazo fuerte!';
+});
+function floatHeart() {
+  const h = document.createElement("i"); h.className = "bi bi-heart-fill float-heart";
+  h.style.left = Math.random() * 100 + "vw"; h.style.fontSize = 12 + Math.random() * 20 + "px";
+  h.style.animationDuration = 9 + Math.random() * 8 + "s";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 18000);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(floatHeart, 1800);
 
-      const completedMonth = new Date(
-        start.getFullYear() + years,
-        start.getMonth() + months,
-        start.getDate(),
-        start.getHours(), start.getMinutes(), start.getSeconds()
-      );
-      const remainder = Math.max(0, now - completedMonth);
-      const values = {
-        years, months, days,
-        hours: Math.floor(remainder / 3600000) % 24,
-        minutes: Math.floor(remainder / 60000) % 60,
-        seconds: Math.floor(remainder / 1000) % 60
-      };
-      Object.entries(values).forEach(([key, value]) => {
-        $(key).textContent = value;
-      });
-    }
+/* Animaciones al hacer scroll + volver arriba */
+const observer = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); observer.unobserve(en.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+$("toTop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+addEventListener("scroll", () => { $("toTop").style.display = scrollY > 500 ? "grid" : "none"; }, { passive: true });
 
-    // Calendario limitado exclusivamente a julio y agosto de 2025
-    const MONTHS = [
-      { year: 2025, month: 6, label: "Julio 2025" },
-      { year: 2025, month: 7, label: "Agosto 2025" }
-    ];
-    const SPECIAL_DATES = {
-      "2025-07-30": {
-        type: "meet",
-        title: "Nos conocimos y dimos nuestro primer beso ❤️",
-        description: "El 30 de julio de 2025 nos conocimos y compartimos nuestro primer beso. Un día que siempre voy a guardar con muchísimo cariño."
-      },
-      "2025-08-06": {
-        type: "couple",
-        title: "Comenzó nuestra historia 💗",
-        description: "El 6 de agosto de 2025 nos hicimos novios. Desde ese día comenzó oficialmente esta historia que seguimos escribiendo juntos."
-      }
-    };
+/* Sección activa en navegación */
+const links = document.querySelectorAll("#bottomNav a, .navbar .nav-link");
+const spy = new IntersectionObserver((es) => es.forEach((en) => {
+  if (!en.isIntersecting) return;
+  links.forEach((a) => a.classList.toggle("active", (a.dataset.s || a.getAttribute("href").slice(1)) === en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+["inicio", "tiempo", "calendario", "hitos", "proyectos", "notas"].forEach((id) => spy.observe($(id)));
 
-    let monthIndex = 0;
-    let selectedDate = "";
-
-    function dateKey(year, month, day) {
-      return `${year}-${pad(month + 1)}-${pad(day)}`;
-    }
-
-    function showEvent(date, event) {
-      selectedDate = date;
-      const detail = $("eventDetail");
-      const [year, month, day] = date.split("-").map(Number);
-      const formatted = new Date(year, month - 1, day).toLocaleDateString("es-MX", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-      });
-      detail.innerHTML = `
-        <div class="event-date">${formatted}</div>
-        <h3>${event.title}</h3>
-        <p>${event.description}</p>
-      `;
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const { year, month, label } = MONTHS[monthIndex];
-      $("monthTitle").textContent = label;
-      $("prevMonth").disabled = monthIndex === 0;
-      $("nextMonth").disabled = monthIndex === MONTHS.length - 1;
-
-      const grid = $("calendarGrid");
-      grid.replaceChildren();
-      ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].forEach((day) => {
-        const heading = document.createElement("div");
-        heading.className = "weekday";
-        heading.textContent = day;
-        heading.setAttribute("aria-hidden", "true");
-        grid.appendChild(heading);
-      });
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const mondayOffset = (firstDay + 6) % 7;
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      for (let i = 0; i < mondayOffset; i++) {
-        const empty = document.createElement("div");
-        empty.className = "calendar-day empty";
-        empty.setAttribute("aria-hidden", "true");
-        grid.appendChild(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const key = dateKey(year, month, day);
-        const event = SPECIAL_DATES[key];
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "calendar-day";
-        if (event) button.classList.add(event.type === "meet" ? "event-meet" : "event-couple");
-        if (selectedDate === key) button.classList.add("selected");
-        button.setAttribute("aria-label", event ? `${day}, ${event.title}` : `${day} de ${label}`);
-        button.innerHTML = `<span class="day-number">${day}</span>`;
-        if (event) {
-          const dot = document.createElement("span");
-          dot.className = "day-dot";
-          dot.setAttribute("aria-hidden", "true");
-          button.appendChild(dot);
-          const caption = document.createElement("span");
-          caption.className = "event-label";
-          caption.textContent = event.type === "meet" ? "Primer beso" : "Novios";
-          button.appendChild(caption);
-          button.addEventListener("click", () => showEvent(key, event));
-        } else {
-          button.disabled = true;
-          button.tabIndex = -1;
-        }
-        grid.appendChild(button);
-      }
-
-      const totalCells = mondayOffset + daysInMonth;
-      const trailing = (7 - totalCells % 7) % 7;
-      for (let i = 0; i < trailing; i++) {
-        const empty = document.createElement("div");
-        empty.className = "calendar-day empty";
-        empty.setAttribute("aria-hidden", "true");
-        grid.appendChild(empty);
-      }
-    }
-
-    $("prevMonth").addEventListener("click", () => {
-      if (monthIndex > 0) { monthIndex--; renderCalendar(); }
-    });
-    $("nextMonth").addEventListener("click", () => {
-      if (monthIndex < MONTHS.length - 1) { monthIndex++; renderCalendar(); }
-    });
-
-    // Proyectos: las tarjetas se generan desde CONFIG.proyectos
-    function renderProjects(filter = "") {
-      const list = $("projectList");
-      list.replaceChildren();
-      const normalizedFilter = filter.trim().toLocaleLowerCase("es-MX");
-      const filtered = CONFIG.proyectos.filter((project) =>
-        `${project.titulo} ${project.fecha} ${project.descripcion}`.toLocaleLowerCase("es-MX").includes(normalizedFilter)
-      );
-
-      filtered.forEach((project) => {
-        const hasLink = Boolean(project.enlace);
-        const col = document.createElement("div");
-        col.className = "col-12 col-sm-6 col-lg-4";
-        const card = document.createElement("article");
-        card.className = `project-card${hasLink ? "" : " placeholder"}`;
-
-        const cover = document.createElement("div");
-        cover.className = "project-cover";
-        if (project.imagen) {
-          const img = document.createElement("img");
-          img.src = project.imagen;
-          img.alt = `Vista previa de ${project.titulo}`;
-          img.loading = "lazy";
-          img.onerror = () => {
-            img.remove();
-            const icon = document.createElement("i");
-            icon.className = `bi ${project.icono || "bi-heart"} cover-icon`;
-            icon.setAttribute("aria-hidden", "true");
-            cover.appendChild(icon);
-          };
-          cover.appendChild(img);
-        } else {
-          const icon = document.createElement("i");
-          icon.className = `bi ${project.icono || "bi-heart"} cover-icon`;
-          icon.setAttribute("aria-hidden", "true");
-          cover.appendChild(icon);
-        }
-
-        const body = document.createElement("div");
-        body.className = "project-body";
-        const title = document.createElement("h3");
-        title.textContent = project.titulo;
-        const date = document.createElement("div");
-        date.className = "project-date";
-        date.innerHTML = `<i class="bi bi-calendar3 me-1"></i>`;
-        date.append(document.createTextNode(project.fecha));
-        const description = document.createElement("p");
-        description.className = "project-description";
-        description.textContent = project.descripcion;
-        const link = document.createElement("a");
-        link.className = "project-link";
-        link.href = hasLink ? project.enlace : "#";
-        link.innerHTML = hasLink
-          ? `Visitar recuerdo <i class="bi bi-arrow-up-right"></i>`
-          : `Pendiente de agregar <i class="bi bi-plus-lg"></i>`;
-        if (hasLink) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.setAttribute("aria-label", `Abrir ${project.titulo} en una pestaña nueva`);
-        } else {
-          link.addEventListener("click", (event) => event.preventDefault());
-          link.setAttribute("aria-disabled", "true");
-        }
-
-        body.append(title, date, description, link);
-        card.append(cover, body);
-        col.appendChild(card);
-        list.appendChild(col);
-      });
-      $("emptyResults").style.display = filtered.length ? "none" : "block";
-    }
-
-    // Validación Bootstrap y alta dinámica de un recuerdo.
-    $("projectForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const urlField = $("projectUrl");
-      const rawUrl = urlField.value.trim();
-
-      // Aceptar únicamente enlaces HTTP/HTTPS.
-      let safeUrl = "";
-      try {
-        const parsed = new URL(rawUrl);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") safeUrl = parsed.href;
-      } catch (_) {
-        safeUrl = "";
-      }
-      urlField.setCustomValidity(safeUrl ? "" : "URL no válida");
-
-      if (!form.checkValidity()) {
-        event.stopPropagation();
-        form.classList.add("was-validated");
-        return;
-      }
-
-      CONFIG.proyectos.push({
-        titulo: $("projectName").value.trim(),
-        fecha: $("projectDate").value.trim(),
-        descripcion: $("projectDescription").value.trim() || "Un recuerdo más de nuestra historia.",
-        enlace: safeUrl,
-        imagen: $("projectImage").value.trim(),
-        icono: "bi-heart-fill"
-      });
-      renderProjects($("projectSearch").value);
-      form.reset();
-      form.classList.remove("was-validated");
-      urlField.setCustomValidity("");
-      bootstrap.Modal.getOrCreateInstance($("projectModal")).hide();
-      $("proyectos").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    $("projectUrl").addEventListener("input", (event) => event.currentTarget.setCustomValidity(""));
-
-    $("projectSearch").addEventListener("input", (event) => renderProjects(event.target.value));
-
-    // Inicialización
-    renderCalendar();
-    renderProjects();
-    updateClock();
-    updateCounter();
-    window.setInterval(() => {
-      updateClock();
-      updateCounter();
-    }, 1000);
-  </script>
+/* Inicio */
+renderCalendar(); renderMilestones(); renderProjects(); renderNotes(); updateClock(); updateCounter();
+setInterval(() => { updateClock(); updateCounter(); }, 1000);
+</script>
 </body>
 </html>
